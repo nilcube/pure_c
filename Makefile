@@ -14,6 +14,7 @@ $(NAME): $(OBJ)
 clean:
 	@rm -rfv $(OBJ)
 
+
 fclean: clean
 	@rm -rfv $(NAME)
 
@@ -21,6 +22,9 @@ fclean: clean
 re: fclean $(NAME)
 	
 
+test:
+	@make --no-print-directory -C test
 
-.PHONY: clean re fclean
+
+.PHONY: clean re fclean test
 .SECONDARY: $(OBJ)
