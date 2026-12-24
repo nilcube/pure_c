@@ -22,8 +22,10 @@ Queue* queue_init(void) {
 }
 
 void queue_free(Queue* q, void (*func)(void *)) {
+  if (q == NULL)
+    return;
   while (q->head) {
-    QueueNode* node = queue_get(q);
+    Node* node = queue_get(q);
     if (func)
       func(node->data);
     free(node);
@@ -32,8 +34,8 @@ void queue_free(Queue* q, void (*func)(void *)) {
   free(q);
 }
 
-QueueNode* queue_get(Queue *q) {
-  QueueNode* node;
+Node* queue_get(Queue *q) {
+  Node* node;
 
   pthread_mutex_lock(&q->mutex);
   node = q->head;
@@ -47,8 +49,8 @@ QueueNode* queue_get(Queue *q) {
   return node;
 }
 
-QueueNode* queue_put(Queue* q, void *data) {
-  QueueNode* node = malloc(sizeof(struct QueueNode));
+Node* queue_put(Queue* q, void *data) {
+  Node* node = malloc(sizeof(struct Node));
 
   if (node == NULL)
     return NULL;
